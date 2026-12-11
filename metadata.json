@@ -1,0 +1,6 @@
+{
+  "name": "Son Hat: Sektör 07",
+  "description": "Üçüncü şahıs omuz kameralı, tek oyunculu, gerçek zamanlı 3D bilimkurgu aksiyon oyunu. Enerji rölesini A yuvasından B yuvasına taşıyarak tahliye hattını yeniden aç.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

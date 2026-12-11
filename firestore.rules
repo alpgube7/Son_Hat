@@ -1,0 +1,359 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global Safety Net (Default-Deny)
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // ---- Hardened Global Primitives ----
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    // ---- Validation Blueprints ----
+
+    function isValidUpgrades(u) {
+      return u is map &&
+        u.keys().hasAll(['vitality', 'firepower', 'shieldMastery', 'agility', 'packCapacity']) &&
+        u.keys().hasOnly(['vitality', 'firepower', 'shieldMastery', 'agility', 'packCapacity']) &&
+        u.vitality is int && u.vitality >= 0 && u.vitality <= 10 &&
+        u.firepower is int && u.firepower >= 0 && u.firepower <= 10 &&
+        u.shieldMastery is int && u.shieldMastery >= 0 && u.shieldMastery <= 10 &&
+        u.agility is int && u.agility >= 0 && u.agility <= 10 &&
+        u.packCapacity is int && u.packCapacity >= 0 && u.packCapacity <= 10;
+    }
+
+    function isValidSavedInventory(inv) {
+      return inv is map &&
+        inv.keys().hasAll([
+          'weapons',
+          'activeWeaponSlot',
+          'helmet',
+          'vest',
+          'backpack',
+          'shieldCore',
+          'bagItems'
+        ]) &&
+        inv.keys().hasOnly([
+          'weapons',
+          'activeWeaponSlot',
+          'helmet',
+          'vest',
+          'backpack',
+          'shieldCore',
+          'bagItems'
+        ]) &&
+        inv.weapons is list && inv.weapons.size() == 2 &&
+        inv.activeWeaponSlot is int && (inv.activeWeaponSlot == 0 || inv.activeWeaponSlot == 1) &&
+        inv.bagItems is list && inv.bagItems.size() <= 35 &&
+        (inv.bagItems.size() == 0 || inv.bagItems[0] is map);
+    }
+
+    function isValidPlayerProfile(data, uid) {
+      return data.keys().hasAll([
+          'uid',
+          'displayName',
+          'photoURL',
+          'level',
+          'xp',
+          'credits',
+          'skillPoints',
+          'upgrades',
+          'stats',
+          'unlockedAchievements',
+          'completedLevels',
+          'loadout',
+          'savedInventory',
+          'createdAt',
+          'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'uid',
+          'displayName',
+          'photoURL',
+          'level',
+          'xp',
+          'credits',
+          'skillPoints',
+          'upgrades',
+          'stats',
+          'unlockedAchievements',
+          'completedLevels',
+          'loadout',
+          'savedInventory',
+          'createdAt',
+          'updatedAt'
+        ]) &&
+        data.uid == uid &&
+        data.uid == request.auth.uid &&
+        data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 48 &&
+        data.photoURL is string && data.photoURL.size() <= 300 &&
+        data.level is int && data.level >= 1 && data.level <= 100 &&
+        data.xp is int && data.xp >= 0 && data.xp <= 10000000 &&
+        data.credits is int && data.credits >= 0 && data.credits <= 10000000 &&
+        data.skillPoints is int && data.skillPoints >= 0 && data.skillPoints <= 200 &&
+        isValidUpgrades(data.upgrades) &&
+        data.stats is map &&
+        data.stats.keys().hasOnly([
+          'totalKills',
+          'bossesDefeated',
+          'missionsCompleted',
+          'flawlessClears',
+          'totalShieldAbsorbed',
+          'totalStationsCollected'
+        ]) &&
+        data.unlockedAchievements is list && data.unlockedAchievements.size() <= 20 &&
+        (data.unlockedAchievements.size() == 0 || data.unlockedAchievements[0] is string) &&
+        data.completedLevels is list && data.completedLevels.size() <= 20 &&
+        (data.completedLevels.size() == 0 || data.completedLevels[0] is string) &&
+        data.loadout is map &&
+        data.loadout.keys().hasOnly(['skinId', 'effectId', 'shieldStyleId']) &&
+        isValidSavedInventory(data.savedInventory) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidCoopRoom(data) {
+      return data.keys().hasAll([
+          'roomCode',
+          'hostUid',
+          'hostName',
+          'mapId',
+          'mapName',
+          'status',
+          'maxPlayers',
+          'playerCount',
+          'memberUids',
+          'difficultyMult',
+          'stage',
+          'createdAt',
+          'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'roomCode',
+          'hostUid',
+          'hostName',
+          'mapId',
+          'mapName',
+          'status',
+          'maxPlayers',
+          'playerCount',
+          'memberUids',
+          'difficultyMult',
+          'stage',
+          'createdAt',
+          'updatedAt'
+        ]) &&
+        data.roomCode is string && data.roomCode.size() >= 4 && data.roomCode.size() <= 12 &&
+        data.roomCode.matches('^[A-Z0-9]+$') &&
+        isValidId(data.hostUid) &&
+        data.hostName is string && data.hostName.size() >= 1 && data.hostName.size() <= 48 &&
+        isValidId(data.mapId) && data.mapId.size() <= 48 &&
+        data.mapName is string && data.mapName.size() >= 1 && data.mapName.size() <= 64 &&
+        data.status in ['waiting', 'playing', 'finished'] &&
+        data.maxPlayers is int && data.maxPlayers == 4 &&
+        data.memberUids is list && data.memberUids.size() >= 0 && data.memberUids.size() <= 4 &&
+        (data.memberUids.size() == 0 || data.memberUids[0] is string) &&
+        data.playerCount is int && data.playerCount == data.memberUids.size() &&
+        data.difficultyMult is number && data.difficultyMult >= 1.0 && data.difficultyMult <= 3.0 &&
+        data.stage is int && data.stage >= 1 && data.stage <= 11 &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidRoomMember(data, memberUid) {
+      return data.keys().hasAll([
+          'uid',
+          'displayName',
+          'level',
+          'ready',
+          'weaponLabel',
+          'joinedAt',
+          'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'uid',
+          'displayName',
+          'level',
+          'ready',
+          'weaponLabel',
+          'joinedAt',
+          'updatedAt'
+        ]) &&
+        data.uid == memberUid &&
+        data.uid == request.auth.uid &&
+        data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 48 &&
+        data.level is int && data.level >= 1 && data.level <= 100 &&
+        data.ready is bool &&
+        data.weaponLabel is string && data.weaponLabel.size() >= 1 && data.weaponLabel.size() <= 48 &&
+        data.joinedAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    // ---- Collection: /players/{uid} (Owner-Only Persistent Progression & Cloud Inventory) ----
+    match /players/{uid} {
+      allow get: if isSignedIn() && isValidId(uid) && request.auth.uid == uid;
+      allow list: if false;
+
+      allow create: if isVerified() &&
+        isValidId(uid) &&
+        request.auth.uid == uid &&
+        isValidPlayerProfile(incoming(), uid) &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+
+      allow update: if isVerified() &&
+        isValidId(uid) &&
+        request.auth.uid == uid &&
+        isValidPlayerProfile(incoming(), uid) &&
+        incoming().uid == existing().uid &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'displayName',
+          'photoURL',
+          'level',
+          'xp',
+          'credits',
+          'skillPoints',
+          'upgrades',
+          'stats',
+          'unlockedAchievements',
+          'completedLevels',
+          'loadout',
+          'savedInventory',
+          'updatedAt'
+        ]);
+
+      allow delete: if false;
+    }
+
+    // ---- Collection: /rooms/{roomId} (4-Player Co-op Rooms) ----
+    match /rooms/{roomId} {
+      allow get: if isSignedIn() &&
+        isValidId(roomId) &&
+        (existing().status == 'waiting' || request.auth.uid in existing().memberUids);
+
+      allow list: if isSignedIn() &&
+        (resource.data.status == 'waiting' || request.auth.uid in resource.data.memberUids);
+
+      allow create: if isVerified() &&
+        isValidId(roomId) &&
+        isValidCoopRoom(incoming()) &&
+        incoming().hostUid == request.auth.uid &&
+        incoming().status == 'waiting' &&
+        incoming().playerCount == 1 &&
+        incoming().memberUids.size() == 1 &&
+        request.auth.uid in incoming().memberUids &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time &&
+        existsAfter(/databases/$(database)/documents/rooms/$(roomId)/members/$(request.auth.uid));
+
+      allow update: if isVerified() &&
+        isValidId(roomId) &&
+        isValidCoopRoom(incoming()) &&
+        existing().status != 'finished' &&
+        incoming().roomCode == existing().roomCode &&
+        incoming().hostUid == existing().hostUid &&
+        incoming().hostName == existing().hostName &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        (
+          // Action 1: Join open waiting room (enforces 4-player cap & atomic member doc)
+          (
+            existing().status == 'waiting' &&
+            existing().playerCount < 4 &&
+            !(request.auth.uid in existing().memberUids) &&
+            request.auth.uid in incoming().memberUids &&
+            incoming().memberUids.size() == existing().memberUids.size() + 1 &&
+            incoming().memberUids.hasAll(existing().memberUids) &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['memberUids', 'playerCount', 'difficultyMult', 'updatedAt']) &&
+            existsAfter(/databases/$(database)/documents/rooms/$(roomId)/members/$(request.auth.uid))
+          ) ||
+          // Action 2: Leave room (member removes self)
+          (
+            request.auth.uid in existing().memberUids &&
+            !(request.auth.uid in incoming().memberUids) &&
+            incoming().memberUids.size() == existing().memberUids.size() - 1 &&
+            existing().memberUids.hasAll(incoming().memberUids) &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['memberUids', 'playerCount', 'difficultyMult', 'updatedAt'])
+          ) ||
+          // Action 3: Host updates map, stage, difficulty, or forward status transitions
+          (
+            existing().hostUid == request.auth.uid &&
+            (existing().status == incoming().status ||
+              (existing().status == 'waiting' && incoming().status in ['playing', 'finished']) ||
+              (existing().status == 'playing' && incoming().status == 'finished')) &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['mapId', 'mapName', 'status', 'stage', 'difficultyMult', 'updatedAt'])
+          )
+        );
+
+      allow delete: if isVerified() &&
+        isValidId(roomId) &&
+        existing().hostUid == request.auth.uid;
+
+      // ---- Subcollection: /rooms/{roomId}/members/{memberUid} (Master Gate) ----
+      match /members/{memberUid} {
+        function parentRoom() {
+          return get(/databases/$(database)/documents/rooms/$(roomId)).data;
+        }
+
+        function parentRoomAfter() {
+          return getAfter(/databases/$(database)/documents/rooms/$(roomId)).data;
+        }
+
+        allow get: if isSignedIn() &&
+          isValidId(roomId) &&
+          isValidId(memberUid) &&
+          (parentRoom().status == 'waiting' || request.auth.uid in parentRoom().memberUids);
+
+        allow list: if isSignedIn() &&
+          isValidId(roomId) &&
+          (parentRoom().status == 'waiting' || request.auth.uid in parentRoom().memberUids);
+
+        allow create: if isVerified() &&
+          isValidId(roomId) &&
+          isValidId(memberUid) &&
+          request.auth.uid == memberUid &&
+          isValidRoomMember(incoming(), memberUid) &&
+          incoming().joinedAt == request.time &&
+          incoming().updatedAt == request.time &&
+          request.auth.uid in parentRoomAfter().memberUids;
+
+        allow update: if isVerified() &&
+          isValidId(roomId) &&
+          isValidId(memberUid) &&
+          request.auth.uid == memberUid &&
+          isValidRoomMember(incoming(), memberUid) &&
+          incoming().uid == existing().uid &&
+          incoming().joinedAt == existing().joinedAt &&
+          incoming().updatedAt == request.time &&
+          request.auth.uid in parentRoom().memberUids &&
+          incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'level', 'ready', 'weaponLabel', 'updatedAt']);
+
+        allow delete: if isVerified() &&
+          isValidId(roomId) &&
+          isValidId(memberUid) &&
+          (request.auth.uid == memberUid || parentRoom().hostUid == request.auth.uid);
+      }
+    }
+  }
+}

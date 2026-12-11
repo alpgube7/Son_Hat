@@ -1,0 +1,228 @@
+{
+  "entities": {
+    "PlayerProfile": {
+      "title": "PlayerProfile",
+      "description": "Persistent operative progression, permanent attribute upgrades, achievement stats, customization loadout, and saved PUBG-style inventory bound to a Google-authenticated user.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 48
+        },
+        "photoURL": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "level": {
+          "type": "integer",
+          "description": "Operative progression level (1..100)."
+        },
+        "xp": {
+          "type": "integer",
+          "description": "Accumulated experience points."
+        },
+        "credits": {
+          "type": "integer",
+          "description": "Tactical credits earned from combat and missions."
+        },
+        "skillPoints": {
+          "type": "integer",
+          "description": "Unspent operative skill points."
+        },
+        "upgrades": {
+          "type": "object",
+          "description": "Permanent character attribute upgrade levels (vitality, firepower, shieldMastery, agility, packCapacity)."
+        },
+        "stats": {
+          "type": "object",
+          "description": "Lifetime combat and achievement statistics."
+        },
+        "unlockedAchievements": {
+          "type": "array",
+          "description": "Unlocked achievement IDs (max 20)."
+        },
+        "completedLevels": {
+          "type": "array",
+          "description": "Completed level IDs (max 20)."
+        },
+        "loadout": {
+          "type": "object",
+          "description": "Selected laser rifle skin, bullet effect, and shield style."
+        },
+        "savedInventory": {
+          "type": "object",
+          "description": "Persisted PUBG-style equipped weapons, armor, backpack, shield core, and bag items."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "level",
+        "xp",
+        "credits",
+        "skillPoints",
+        "upgrades",
+        "stats",
+        "unlockedAchievements",
+        "completedLevels",
+        "loadout",
+        "savedInventory",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CoopRoom": {
+      "title": "CoopRoom",
+      "description": "4-player cooperative multiplayer lobby and active match room with player-count difficulty scaling.",
+      "type": "object",
+      "properties": {
+        "roomCode": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 12,
+          "pattern": "^[A-Z0-9]+$"
+        },
+        "hostUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "hostName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 48
+        },
+        "mapId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 48,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "mapName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "status": {
+          "type": "string",
+          "enum": ["waiting", "playing", "finished"]
+        },
+        "maxPlayers": {
+          "type": "integer"
+        },
+        "playerCount": {
+          "type": "integer"
+        },
+        "memberUids": {
+          "type": "array",
+          "description": "Bounded list of up to 4 joined operative UIDs."
+        },
+        "difficultyMult": {
+          "type": "number"
+        },
+        "stage": {
+          "type": "integer"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "roomCode",
+        "hostUid",
+        "hostName",
+        "mapId",
+        "mapName",
+        "status",
+        "maxPlayers",
+        "playerCount",
+        "memberUids",
+        "difficultyMult",
+        "stage",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "RoomMember": {
+      "title": "RoomMember",
+      "description": "Per-player squad roster entry inside a 4-player co-op room.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 48
+        },
+        "level": {
+          "type": "integer"
+        },
+        "ready": {
+          "type": "boolean"
+        },
+        "weaponLabel": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 48
+        },
+        "joinedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "level",
+        "ready",
+        "weaponLabel",
+        "joinedAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/players/{uid}": {
+      "schema": { "$ref": "#/entities/PlayerProfile" },
+      "description": "Owner-isolated persistent player progression, upgrades, achievements, and PUBG inventory."
+    },
+    "/rooms/{roomId}": {
+      "schema": { "$ref": "#/entities/CoopRoom" },
+      "description": "4-player cooperative multiplayer rooms with player-count scaled difficulty."
+    },
+    "/rooms/{roomId}/members/{memberUid}": {
+      "schema": { "$ref": "#/entities/RoomMember" },
+      "description": "Squadmate roster entries gated by parent room membership."
+    }
+  }
+}

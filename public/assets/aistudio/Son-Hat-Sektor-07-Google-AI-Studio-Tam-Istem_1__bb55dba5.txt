@@ -1,0 +1,52 @@
+SON HAT: SEKTÖR 07
+Google AI Studio Build / Web — Referans görsele göre TAM REVİZE OYUN İSTEMİ
+
+BU BELGE TEK BAŞINA GEÇERLİ
+Bu, Alev Hattı’nın görsel eki değildir; önceki Alev Hattı ve 3D ek istemlerinin yerine geçen yeni oyun tasarımıdır. Yeni ve bağımsız bir web projesi olarak uygula. Başka bir projeyi silme veya üzerine yazma. Paylaşılan görseli kamera, mekân, ölçek ve renk referansı olarak kullan; görseli oyun ekranına arka plan olarak koyma ve içindeki kareyi birebir kopyalama. Görsel ayrıca yüklenmemişse aşağıdaki tarif yeterli olmalı. Çıktı bir maket, sunum veya sadece menü değil; başlangıcı, oynanışı, kazanması ve kaybetmesi olan gerçek bir 3D oyun olmalı. Oyuncuya görünen yazılar Türkçe olsun.
+
+1 | OYUNUN KİMLİĞİ
+Ad: Son Hat: Sektör 07.
+Tür: Üçüncü şahıs, omuz kameralı, tek oyunculu, gerçek zamanlı 3D bilimkurgu aksiyonu.
+Bir geniş şehir caddesinde, otonom makineler bir tahliye hattını kapatmıştır. Oyuncu küçük bir koruyucu ekibi yerine tek bir zırhlı saha görevlisini yönetir. Yere sabitlenen bir enerji rölesini iki konum arasında ileri taşıyarak hattı yeniden açar. Karşıdaki makineler ve tüm araçlar özgün, stilize bilimkurgu tasarımları olsun. Gerçek marka ve silah modelleri kullanma; insan düşman, kan ve vahşet yok.
+
+İmza mekaniği: Röle sabitken etrafında zemine çizilen mavi halka röleyi şarj eder ve zayıf enerji atışlarını yumuşatır. Oyuncu halka dışına serbestçe çıkar, hareket eder ve nişan alır. Röle yeterince şarj olunca onu bir sonraki mavi yuvaya taşıyabilir. Taşırken atış yapamaz ve hareketi biraz yavaşlar; isterse Röle düğmesiyle bırakıp tekrar çatışmaya döner. Yeni yuvaya yerleştirince daha ileride yeni bir güvenli alan açılır. Oyuncu sürekli “halkada kalıp şarj mı olayım, dışarı çıkıp baskıyı mı azaltayım, yoksa röleyi şimdi mi taşıyayım?” kararı verir. Sadece aynı yerde durup dalga beklemek oyunu tamamlamasın.
+
+2 | OYNANABİLİR İLK GÖREV
+Tek cadde, iki röle yuvası (A ve B), üç kısa dalga. Hedef ilk denemede birkaç dakikada bitirilebilen bir görev; gerçek süreyi tahmin veya garanti olarak yazma. Aynı sahne, her denemede aynı başlangıç durumu.
+- Dalga 1 / Hattı kur: A yuvasında başla. Birkaç yürüyen bakım robotu ve bir uçan gözcü oyuncuya gelir. Oyuncu röle halkasında şarjı doldururken hareket, atış ve sıyrılmayı öğrenir. Bir grup düştükten sonra A doluysa kısa bir hazırlık aralığı ve “Röleyi B’ye taşı” hedefi açılır. Yetersiz şarjda dalga bitse bile dolum devam eder.
+- Dalga 2 / Hattı ileri al: B, caddenin yaklaşık ortasında ve baştan görünür. Oyuncu A’da Röle tuşuna basarak ünitesiyle yürür ve B yakınında tekrar basarak kurar. Yük taşırken atış ve sıyrılma kapalı; yeniden bırakıp savunabilsin. Yol üzerinde bir sağlam siper bölümü ve daha kısa açık bir yol olsun. Dalga 2 teslimat sırasında ilerler; B’ye kurulum ve bu dalganın makinelerinin temizlenmesi üçüncü dalgayı başlatır.
+- Dalga 3 / Geçidi aç: Sokağın sonunda ilk dakikadan görünen büyük koruyucu robot arenaya girer. Önce yere açıkça işaretlenen geniş bir enerji darbesi hazırlar; oyuncuya işareti görüp çıkması için zaman ver. Darbeden sonra parlak çekirdeği birkaç saniye açılır ve hasar alabilir. Boss’un ilk sürümde bu tek ritmi olsun; gizli hasar, aniden beliren saldırı veya kamera dışından ceza yok. Boss yenilince görev kazanılır. Oyuncunun canı veya rölenin yapısal canı biterse görev kaybedilir. Kısa sonuç ekranı: tamamlanan dalga, vurulan makineler, yeniden başlat.
+
+Denge: Halka bir sığınak değil, karar noktasıdır. Küçük atış zararını azaltabilir ama boss’un işaretli büyük darbesini engellemez. Röle taşırken alınan darbelerde can azalabilir, ancak ilk prototipte oyuncu tek vuruşta elenmesin. Göstergeler oyuncu canı, röle canı ve röle şarjını birbirinden açıkça ayırsın. Şarj, halka içinde sabit zamanla dolar; oyuncunun röleyi üstünde tutmasıyla veya dışarıda beklemesiyle artmasın. Röle görevin adımlarını kilitleyecek bir noktaya bırakılamasın; yol dışına düşerse son geçerli konuma dönsün.
+
+3 | REFERANSIN 3D GÖRSEL DİLİ
+- Kamera: Karakterin arkasında ve biraz sağında perspektif kamera. Karakter baştan ayağa veya en azından baştan dizlere kadar okunur; görüntünün alt-sol/alt-orta bölgesinde kalır. Cadde çizgileri derinde bir kaçış noktasına uzanır; büyük düşman silüeti ufukta görünür. Tepeden, izometrik, birinci şahıs ya da yan görünüş kullanma. Yakındaki duvar kamerayı kapatırsa kamera yumuşakça öne gelsin; yakın duvarın içinden bakmasın. Aşırı sarsıntı, bulanıklık veya kısa aralıklarla kamera kesmesi yok.
+- Cadde: Gerçek 3D, geniş asfalt; çift sarı orta çizgi, yaya geçidi, bordür, gri-mavi modern bina cepheleri, sıralı pencereler, derinleşen boşluklar, seyrek lambalar, köşe vitrinleri ve az sayıda moloz. Sağda kum renginde, durmuş fütüristik paletli araç büyük bir silüet ve siper; gerçek bir tankı taklit etmesin ve sürülmesin. Solda alçak kırmızı kurye aracı, nerede siper olduğu fiziksel olarak anlaşılsın. Oyuncunun girmediği binaların içini modelleme. Mücadele alanının sınırlarını duvar ve molozla görünür kıl. Uzak cepheler ilk plana göre daha az detaylı.
+- Işık: Gün batımına yakın yumuşak sıcak yan ışık, soğuk gölge, uzak uçta hafif mavi atmosfer. Şehir paleti gri-mavi, araca kum rengi, oyuncuya soğuk mavi, düşmanın çekirdeklerine mercan kırmızısı. Koridorda mavi halkalar ve enerji izleri; aşırı neon, tam karanlık, ağır sis ve HUD’u gizleyen efekt yok.
+- Oyuncu: Mavi kubbe vizörlü kask, açık gri plaka, koyu eklem bölgeleri, küçük sırt paketi ve hacimli enerji aygıtı. Baş, gövde, kollar ve bacaklar ayrı parçalar; ayakta, koşu, yan hareket, sıyrılma, enerji atışı ve röle taşıma animasyonu farklı okunmalı. Hareket yönüyle bakış yönü gerektiğinde ayrılabilir.
+- Düşmanlar: Küçük çevik iki ayaklı otomaton, havada süzülen kamera gözlü gözcü küresi ve bir büyük koruyucu. Küre uçan bir bilimkurgu objesidir; gerçek bir hava aracı veya silah sistemi modelleme. Küçük robotlar zeminden yaklaşır, küre havada bekleyip kısa bir uyarı verir. Büyük koruyucunun geniş omuzları, parlak göğüs çekirdeği ve ağır adımları uzak silüette tanınsın. Tümü gerçek 3D mesh; karton panolar veya sprite düşmanlar yok.
+- Röle ve ganimet: Üç ayaklı, kısa bir enerji ünitesi; halkası asfaltın üzerinde, konumu ve şarjı uzaktan okunur. Düşen küçük iyileştirme ve röle onarım paketlerini farklı ikon ve 3D silüetle ayır; dünya rastgele renkli kutularla dolmasın. Mavi halka, düşman hazırlığı ve kullanılabilir yuva sadece renkle değil biçim veya simgeyle de anlaşılır.
+
+4 | KONTROLLER VE HİS
+- Masaüstü: WASD hareket; fare kamera ve nişan; sol tık enerji atışı; Shift kısa sıyrılma; E röleyi al/bırak/kur; Esc duraklat. Fare yakalama desteklenmezse sahnede sürükleyerek kamerayı çevirebil; oyun kilitlenmesin.
+- Mobil yatay: Sol başparmak joystick; sağda sürükleyerek kamera/nişan ve ayrı büyük Atış, Sıyrıl, Röle düğmeleri. Sola yürürken sağdan nişan ve atışı sürdürebil. Dokunmatik nişana sınırlı hedef yardımı uygula; duvarın arkasındaki hedefe atış gitmesin. Parmağa göre kontrol kimliklerini ayır; bir parmağı kaldırınca diğer kontrol çalışmaya devam etsin. Arka plana geçince duraklat, dönüşte takılı giriş kalmasın. Dikey ekranda yumuşak yatay önerisi göster, sayfayı kilitleme.
+- İlk 15 saniyede bir hareket, bir atış ve bir rota kararı görünsün. Tepki anlık hissedilsin: kısa ışık izi, kontrollü isabet geri bildirimi ve makinenin kısa etkilenme duruşu. Hareket ve atış, sinematik geçişlere veya bekleme ekranına bağlı olmasın.
+
+5 | TEKNİK KAPSAM
+- React + TypeScript: başlangıç, HUD, duraklatma, sonuç. Three.js: perspektif kamera, hacimli sahne ve karakterler. Vite ile statik web derlemesi. Tek render döngüsü ve ayrı oyun durumu; React her karede yenilenmesin. Basit kapsül/kutu çarpışmaları veya küçük sabit yürüme alanları kullan. Bina içine girme, fizik tabanlı yıkım, sürülebilir araç, ağ kodu ya da karmaşık navigasyon ağı ekleme.
+- Görev akışı ayrı durum makinesi: hazır → A savunması → B’ye nakil → B savunması → boss → kazan/kaybet. Her denemede tüm sayaçlar, röle, düşmanlar, kamera, atış ve dokunma durumu baştan kurulsun. Tek görev verisi ve ayar dosyasıyla hedef süre, sağlık, doğma noktaları ve görsel kalite ayarlanabilsin.
+- Önce orijinal düşük poligonlu bileşik 3D modeller kullan. Tek kutu/tek kapsül kara taslak kabul edilmez: parçalar, malzeme ayrımı ve animasyonla referansın stilize hacmini yakala. Yerel lisanslı GLB varsa kullan, yoksa harici üretim servisine ihtiyaç olmasın. Kullanıcının görseli yalnızca referans.
+- Pencereler, sokak lambaları ve diğer tekrarlarda geometri/materyal paylaş; mümkünse instancing. Düşük kalite seçeneğinde piksel oranını, uzak dekoru ve parçacık sayısını kıs; hedef işaretleri ve röle halkası kesilmesin. Tek temel gölge çözümü, az sayıda ışık. WebGL çalışmazsa Türkçe ve anlaşılır hata durumu göster; statik görseli çalışır oyunmuş gibi sunma.
+- Hesap, sunucu, Firebase, Gemini API, mağaza, reklam, gerçek dünya araç veya silah simülasyonu, ikinci harita ve çevrimiçi çok oyuncu kapsam dışı. Projeyi yayına çıkarma. İlk teslim: masaüstü tarayıcı ve yatay mobil web.
+
+6 | UYGULAMA SIRASI VE TESLİM TESTİ
+Önce “gerçek 3D cadde + omuz kamerası + oyuncu + bir makine + çalışır kontroller” kur. Görsel saflığı prototipte yerleştir: caddenin derinliğini, mavi kaskı ve ufuktaki iri silüeti en başta gör. Sonra A→B röle taşımasını, üç dalgayı ve boss’u ekle; en son dekor, ses varsa ses ve görsel parlatma. Sadece başlık ekranı veya sınırsız deneme sahnesi teslim etme.
+
+Aşağıdakileri doğrula ve sonuçlarını kısa listele:
+1. Normal oyun kamerasında karakter, cadde, iki araç ve boss’un derinliği okunuyor. Yakın siper ve gövde kamerayı sürekli örtmüyor.
+2. A’dan B’ye röle götürmeden boss açılmıyor. Taşırken atış ve sıyrılma devre dışı, bırakınca geri geliyor. E veya Röle yanlış yerde kuruluma izin vermiyor.
+3. Gerçek bir denemede üç dalga tamamlanıp boss yenilebiliyor; can bitişi, röle kaybı ve yeniden başlatma ayrı ayrı işliyor.
+4. Mobilde iki parmaklı hareket/nişan/atış için kontrol testi yap; bir parmak kalkarken kalan girdinin sürdüğünü ve arka planda oyunun durduğunu kontrol et. Cihaz testi yapmadıysan bunu açıkça yaz.
+5. Üretim derlemesini çalıştır, tarayıcı konsolunu kontrol et. Ekran görüntüsüyle yetinme. Hangi testlerin gerçekten çalıştığını ve neyin eksik olduğunu bildir.
+
+Başarının ölçüsü: Görsel, stilize bir şehir aksiyonu olarak ilk bakışta tanınmalı; oynanışın ilk dakikasında da oyuncu röleyi savunmakla ileri taşımak arasında en az bir gerçek karar vermeli.
